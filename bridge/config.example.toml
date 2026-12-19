@@ -1,0 +1,15 @@
+# LoRaBridge config. Copy to config.toml and edit.
+
+[serial]
+port = "auto"        # finds the Pico automatically; or e.g. "/dev/ttyACM0"
+baud = 115200
+
+[mqtt]
+host = "127.0.0.1"   # Mosquitto on the same machine
+port = 1883
+username = "jo"
+password = "your-mqtt-password"
+base_topic = "lora"
+discovery = true     # Home Assistant MQTT discovery
+discovery_prefix = "homeassistant"
+node_expire_s = 0    # mark node sensors unavailable after this many seconds of silence (0 = never)

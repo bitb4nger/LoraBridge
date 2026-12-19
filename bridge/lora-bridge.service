@@ -1,0 +1,14 @@
+[Unit]
+Description=LoRaBridge (Pico LoRa gateway -> MQTT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=__USER__
+WorkingDirectory=__DIR__
+ExecStart=/usr/bin/python3 __DIR__/lora_bridge.py -c __DIR__/config.toml
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
